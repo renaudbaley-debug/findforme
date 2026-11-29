@@ -251,7 +251,7 @@ const LEGAL_SECTIONS = {
     { h: "Géolocalisation", p: "Une position approximative est déduite de votre connexion internet pour suggérer un point de recherche ; vous pouvez la refuser. La position GPS précise n'est utilisée que si vous cliquez sur « Position GPS précise » et autorisez le navigateur. Aucune position n'est conservée après la recherche." },
     { h: "Cookies et publicité", p: "Le site dépose des cookies publicitaires Google (AdSense) et de ses partenaires. Paramétrez vos préférences à tout moment sur https://policies.google.com/technologies/ads?hl=fr" },
     { h: "Journaux techniques", p: "Comme tout site, l'hébergeur (Vercel) enregistre des journaux techniques standards (adresse IP, date, page demandée) pendant une durée limitée, à des fins de sécurité et de lutte contre les abus." },
-    { h: "Vos droits (RGPD)", p: "Conformément au Règlement général sur la protection des données, vous disposez d'un droit d'accès, de rectification et d'effacement des informations vous concernant. Écrivez à [votre adresse e-mail] ; réponse sous 30 jours." },
+    { h: "Vos droits (RGPD)", p: "Conformément au Règlement général sur la protection des données, vous disposez d'un droit d'accès, de rectification et d'effacement des informations vous concernant. Écrivez à support.findforme@gmail.com ; réponse sous 30 jours." },
     { h: "Droit applicable", p: "Le site est soumis au droit de [votre pays]." },
   ],
   en: [
@@ -261,7 +261,7 @@ const LEGAL_SECTIONS = {
     { h: "Geolocation", p: "An approximate position is derived from your connection to suggest a search point; you can dismiss it. Your precise GPS position is only used if you click \"Precise GPS location\" and let your browser share it. No position is kept after the search." },
     { h: "Cookies and advertising", p: "The site deposits Google (AdSense) advertising cookies and those of its partners. Manage your preferences at any time on https://policies.google.com/technologies/ads" },
     { h: "Technical logs", p: "Like any website, the host (Vercel) records standard technical logs (IP address, date, requested page) for a limited period, for security and abuse prevention." },
-    { h: "Your rights (GDPR)", p: "Under the General Data Protection Regulation, you have a right of access, rectification and erasure. Write to [your e-mail address]; reply within 30 days." },
+    { h: "Your rights (GDPR)", p: "Under the General Data Protection Regulation, you have a right of access, rectification and erasure. Write to support.findforme@gmail.com; reply within 30 days." },
     { h: "Applicable law", p: "The site is governed by the law of [your country]." },
   ],
 };
