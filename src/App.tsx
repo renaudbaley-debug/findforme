@@ -252,7 +252,7 @@ const LEGAL_SECTIONS = {
     { h: "Cookies et publicité", p: "Le site dépose des cookies publicitaires Google (AdSense) et de ses partenaires. Paramétrez vos préférences à tout moment sur https://policies.google.com/technologies/ads?hl=fr" },
     { h: "Journaux techniques", p: "Comme tout site, l'hébergeur (Vercel) enregistre des journaux techniques standards (adresse IP, date, page demandée) pendant une durée limitée, à des fins de sécurité et de lutte contre les abus." },
     { h: "Vos droits (RGPD)", p: "Conformément au Règlement général sur la protection des données, vous disposez d'un droit d'accès, de rectification et d'effacement des informations vous concernant. Écrivez à support.findforme@gmail.com ; réponse sous 30 jours." },
-    { h: "Droit applicable", p: "Le site est soumis au droit de [votre pays]." },
+    { h: "Droit applicable", p: "Le site est soumis au droit français." },
   ],
   en: [
     { h: "Site publisher", p: "Website findforme.biz, published on a personal basis by RBA." },
@@ -262,7 +262,7 @@ const LEGAL_SECTIONS = {
     { h: "Cookies and advertising", p: "The site deposits Google (AdSense) advertising cookies and those of its partners. Manage your preferences at any time on https://policies.google.com/technologies/ads" },
     { h: "Technical logs", p: "Like any website, the host (Vercel) records standard technical logs (IP address, date, requested page) for a limited period, for security and abuse prevention." },
     { h: "Your rights (GDPR)", p: "Under the General Data Protection Regulation, you have a right of access, rectification and erasure. Write to support.findforme@gmail.com; reply within 30 days." },
-    { h: "Applicable law", p: "The site is governed by the law of [your country]." },
+    { h: "Applicable law", p: "The site is governed by the law of French Republic." },
   ],
 };
 
