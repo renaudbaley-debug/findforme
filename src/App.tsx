@@ -245,24 +245,24 @@ const GUIDE_CONTENT = {
 
 const LEGAL_SECTIONS = {
   fr: [
-    { h: "Éditeur du site", p: "Site findforme.biz, édité à titre personnel par [votre prénom et nom], [votre adresse], contact : [votre adresse e-mail]." },
+    { h: "Éditeur du site", p: "Site findforme.biz, édité à titre personnel par RBA, contact : support.findforme@gmail.com." },
     { h: "Hébergement", p: "Site hébergé par Vercel (vercel.com)." },
     { h: "Données envoyées lors d'une recherche", p: "Aucun compte, aucune inscription : le site ne vous demande pas d'identité. Lors d'une recherche, votre texte ou votre photo, ainsi que la position choisie, sont envoyés à notre serveur : le texte ou la photo est transmis au service d'analyse (Mistral AI) pour identifier l'objet et le traduire ; la position sert à chercher les magasins proches dans OpenStreetMap. Ces éléments servent uniquement à répondre à votre demande." },
     { h: "Géolocalisation", p: "Une position approximative est déduite de votre connexion internet pour suggérer un point de recherche ; vous pouvez la refuser. La position GPS précise n'est utilisée que si vous cliquez sur « Position GPS précise » et autorisez le navigateur. Aucune position n'est conservée après la recherche." },
     { h: "Cookies et publicité", p: "Le site dépose des cookies publicitaires Google (AdSense) et de ses partenaires. Paramétrez vos préférences à tout moment sur https://policies.google.com/technologies/ads?hl=fr" },
     { h: "Journaux techniques", p: "Comme tout site, l'hébergeur (Vercel) enregistre des journaux techniques standards (adresse IP, date, page demandée) pendant une durée limitée, à des fins de sécurité et de lutte contre les abus." },
     { h: "Vos droits (RGPD)", p: "Conformément au Règlement général sur la protection des données, vous disposez d'un droit d'accès, de rectification et d'effacement des informations vous concernant. Écrivez à [votre adresse e-mail] ; réponse sous 30 jours." },
-    { h: "Droit applicable", p: "Le site est soumis au droit de [votre pays]." },
+    { h: "Droit applicable", p: "Le site est soumis au droit français." },
   ],
   en: [
-    { h: "Site publisher", p: "Website findforme.biz, published on a personal basis by [your first and last name], [your address], contact: [your e-mail address]." },
+    { h: "Site publisher", p: "Website findforme.biz, published on a personal basis by RBA, contact: support.findforme@gmail.com." },
     { h: "Hosting", p: "Hosted by Vercel (vercel.com)." },
     { h: "Data sent during a search", p: "No account, no sign-up: the site does not ask for your identity. During a search, your text or photo, together with the chosen location, are sent to our server: the text or photo is passed to the analysis service (Mistral AI) to identify and translate the object; the location is used to find nearby stores in OpenStreetMap. These elements are used solely to answer your request." },
     { h: "Geolocation", p: "An approximate position is derived from your connection to suggest a search point; you can dismiss it. Your precise GPS position is only used if you click \"Precise GPS location\" and let your browser share it. No position is kept after the search." },
     { h: "Cookies and advertising", p: "The site deposits Google (AdSense) advertising cookies and those of its partners. Manage your preferences at any time on https://policies.google.com/technologies/ads" },
     { h: "Technical logs", p: "Like any website, the host (Vercel) records standard technical logs (IP address, date, requested page) for a limited period, for security and abuse prevention." },
     { h: "Your rights (GDPR)", p: "Under the General Data Protection Regulation, you have a right of access, rectification and erasure. Write to [your e-mail address]; reply within 30 days." },
-    { h: "Applicable law", p: "The site is governed by the law of [your country]." },
+    { h: "Applicable law", p: "The site is governed by the law of French Republic." },
   ],
 };
 
