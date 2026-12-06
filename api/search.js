@@ -28,7 +28,7 @@ const SHOP_LABELS = {
   clothes: "vêtements", shoes: "chaussures", sports: "articles de sport", bicycle: "magasin de vélos",
   car_parts: "pièces auto", garden_centre: "jardinage", furniture: "meubles",
   mobile_phone: "téléphonie", computer: "informatique", photo: "photo", toys: "jouets",
-  gift: "cadeaux", florist: "fleuriste", pet: "animalerie",
+  gift: "cadeaux", florist: "fleuriste", pet: "animalerie", tobacco: "tabac / cigarettes",
 };
 
 const ALLOWED_SHOPS = Object.keys(SHOP_LABELS);
@@ -65,6 +65,7 @@ const DICT = [
   { keys: ["lampe de poche", "lampe torche", "flashlight", "torch", "taschenlampe", "zaklamp", "linterna"], fr: "lampe de poche", en: "flashlight", de: "Taschenlampe", nl: "zaklamp", es: "linterna", cats: ["electronics", "hardware", "supermarket"] },
   { keys: ["bougie", "candle", "kerze", "kaars", "vela"], fr: "bougie", en: "candle", de: "Kerze", nl: "kaars", es: "vela", cats: ["supermarket", "convenience", "florist"] },
   { keys: ["allumettes", "matches", "streichhölzer", "lucifers", "cerillas"], fr: "allumettes", en: "matches", de: "Streichhölzer", nl: "lucifers", es: "cerillas", cats: ["supermarket", "convenience"] },
+  { keys: ["tabac", "cigarettes", "cigarette", "tobacco", "zigaretten", "sigaretten", "cigarillos", "cigarrillos"], fr: "tabac / cigarettes", en: "tobacco / cigarettes", de: "Zigaretten", nl: "sigaretten", es: "cigarrillos", cats: ["tobacco"] },
   { keys: ["pain", "bread", "brot", "brood", "baguette"], fr: "pain", en: "bread", de: "Brot", nl: "brood", es: "pan", cats: ["bakery", "supermarket", "convenience"] },
   { keys: ["lait", "milk", "milch", "melk", "leche"], fr: "lait", en: "milk", de: "Milch", nl: "melk", es: "leche", cats: ["supermarket", "convenience"] },
   { keys: ["oeufs", "eggs", "eier", "eieren", "huevos"], fr: "œufs", en: "eggs", de: "Eier", nl: "eieren", es: "huevos", cats: ["supermarket", "convenience"] },
@@ -173,7 +174,7 @@ const CATEGORY_SEARCH = {
   stationery: "stationery", books: "bookshop", sports: "sports", bicycle: "bicycle",
   clothes: "clothes", shoes: "shoes", garden_centre: "garden centre",
   furniture: "furniture", toys: "toys", photo: "photo shop", gift: "gift shop",
-  florist: "florist", pet: "pet shop", electrical: "electrical",
+  florist: "florist", pet: "pet shop", electrical: "electrical", tobacco: "tobacco",
 };
 
 async function nominatimStores(categories, lat, lon, budgetMs) {
@@ -187,12 +188,14 @@ async function nominatimStores(categories, lat, lon, budgetMs) {
   const seen = new Set();
   const found = [];
   let lastError = "";
-  for (const term of keywords) {
-    const remaining = budgetMs - (Date.now() - started);
-    if (remaining < 1500) break;
-    try {
+  // Les mots-clés sont interrogés en parallèle : le temps d'attente total
+  // est celui d'une seule requête (~2,5 s) au lieu de trois successives.
+  const batches = await Promise.allSettled(
+    keywords.map(async (term) => {
+      const remaining = budgetMs - (Date.now() - started);
+      if (remaining < 1200) throw new Error("budget épuisé");
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), Math.min(4000, remaining));
+      const timer = setTimeout(() => controller.abort(), Math.min(2500, remaining));
       const url =
         NOMINATIM_URL +
         "?q=" + encodeURIComponent(term) +
@@ -206,9 +209,19 @@ async function nominatimStores(categories, lat, lon, budgetMs) {
         },
       });
       clearTimeout(timer);
-      if (!response.ok) { lastError = `Nominatim HTTP ${response.status}`; continue; }
+      if (!response.ok) throw new Error(`Nominatim HTTP ${response.status}`);
       const items = await response.json();
-      if (!Array.isArray(items)) continue;
+      if (!Array.isArray(items)) throw new Error("réponse inattendue");
+      return { term, items };
+    })
+  );
+  for (const batch of batches) {
+    if (batch.status === "rejected") {
+      lastError = String((batch.reason && batch.reason.message) || batch.reason);
+      continue;
+    }
+    const { term, items } = batch.value;
+    {
       for (const it of items) {
         const sLat = Number(it.lat);
         const sLon = Number(it.lon);
@@ -227,8 +240,6 @@ async function nominatimStores(categories, lat, lon, budgetMs) {
           cats: [term],
         });
       }
-    } catch (err) {
-      lastError = `Nominatim : ${err.name === "AbortError" ? "délai dépassé" : err.message}`;
     }
   }
   found.sort((a, b) => a.distanceKm - b.distanceKm);
